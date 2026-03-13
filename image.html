@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title> Image Gallery</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+            color: #f1f5f9;
+            margin: 0;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+            animation: fadeInDown 1s ease;
+        }
+
+        
+        .filters {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .filters button {
+            background: rgba(255,255,255,0.1);
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 8px;
+            color: #f1f5f9;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .filters button:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        
+        .gallery {
+            column-count: 3;
+            column-gap: 15px;
+            animation: fadeIn 1.5s ease;
+        }
+
+        .item {
+            margin-bottom: 15px;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(255, 255, 255, 0.15);
+        }
+
+        .item img {
+            width: 100%;
+            display: block;
+            filter: grayscale(100%) brightness(0.9);
+            transition: filter 0.5s ease, transform 0.5s ease;
+        }
+
+        .item:hover img {
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.08);
+        }
+
+        
+        .caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(6px);
+            color: #f1f5f9;
+            font-size: 0.9rem;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .item:hover .caption {
+            opacity: 1;
+        }
+
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        
+        @media (max-width: 768px) {
+            .gallery { column-count: 2; }
+        }
+
+        @media (max-width: 480px) {
+            .gallery { column-count: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🌟 My  Gallery 🌟</h1>
+
+    
+    <div class="filters">
+        <button data-filter="all">All</button>
+        <button data-filter="portrait">Portrait</button>
+        <button data-filter="abstract">Abstract</button>
+        <button data-filter="nature">Nature</button>
+    </div>
+
+    <div class="gallery">
+        <div class="item" data-category="portrait">
+            <img src="https://picsum.photos/400/600?1" alt="Random Image 1">
+            <div class="caption">Beautiful Portrait</div>
+        </div>
+        <div class="item" data-category="abstract">
+            <img src="https://picsum.photos/400/400?2" alt="Random Image 2">
+            <div class="caption">Abstract Shapes</div>
+        </div>
+        <div class="item" data-category="nature">
+            <img src="https://picsum.photos/400/500?3" alt="Random Image 3">
+            <div class="caption">Nature Vibes</div>
+        </div>
+    </div>
+
+    <script>
+        
+        const buttons = document.querySelectorAll('.filters button');
+        const items = document.querySelectorAll('.item');
+
+        buttons.forEach(button => {
+            button.addEventListener('click', () => {
+                const filter = button.getAttribute('data-filter');
+                items.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'inline-block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        
+        document.querySelectorAll('.item img').forEach(img => {
+            img.addEventListener('click', () => {
+                const overlay = document.createElement('div');
+                overlay.style.position = 'fixed';
+                overlay.style.top = 0;
+                overlay.style.left = 0;
+                overlay.style.width = '100%';
+                overlay.style.height = '100%';
+                overlay.style.background = 'rgba(0,0,0,0.8)';
+                overlay.style.display = 'flex';
+                overlay.style.alignItems = 'center';
+                overlay.style.justifyContent = 'center';
+                overlay.style.zIndex = 1000;
+
+                const bigImg = document.createElement('img');
+                bigImg.src = img.src;
+                bigImg.style.maxWidth = '90%';
+                bigImg.style.maxHeight = '90%';
+                bigImg.style.borderRadius = '10px';
+                bigImg.style.boxShadow = '0 0 20px rgba(255,255,255,0.3)';
+
+                overlay.appendChild(bigImg);
+                document.body.appendChild(overlay);
+
+                overlay.addEventListener('click', () => overlay.remove());
+            });
+        });
+    </script>
+
+</body>
+</html>
+
